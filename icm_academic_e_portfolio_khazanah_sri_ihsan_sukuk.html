@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICM E-Portfolio | Khazanah SRI Ihsan Sukuk Case Study</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            ivory: '#FDFBF7',
+            alabaster: '#FFFFFF',
+            sand: '#E8E2D5',
+            sage: {
+              light: '#EBF5F0',
+              pastel: '#D9ECE3',
+              DEFAULT: '#2E6F5E',
+              dark: '#1F4E42',
+            },
+            blush: {
+              light: '#FBF1EE',
+              pastel: '#F7E3DC',
+              DEFAULT: '#B86B58',
+              dark: '#8C4B3B',
+            },
+            lavender: {
+              light: '#F3F2FA',
+              pastel: '#E6E4F5',
+              DEFAULT: '#5B578A',
+              dark: '#3F3C63',
+            },
+            gold: {
+              light: '#FBF6EC',
+              pastel: '#F5EBD6',
+              DEFAULT: '#A88438',
+              dark: '#7A5E24',
+            },
+            ink: {
+              DEFAULT: '#232826',
+              muted: '#57605C',
+              soft: '#7A837E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #232826;
+      background-image: radial-gradient(#E8E2D5 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+
+    /* Subtle Islamic geometric watermark pattern */
+    .islamic-watermark {
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232E6F5E' stroke-opacity='0.06' stroke-width='1'%3E%3Cpolygon points='40,4 50,30 76,40 50,50 40,76 30,50 4,40 30,30'/%3E%3Crect x='19' y='19' width='42' height='42'/%3E%3Crect x='19' y='19' width='42' height='42' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Rub el Hizb 8-pointed star badge */
+    .rub-el-hizb {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    .rub-el-hizb::before,
+    .rub-el-hizb::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 4px;
+      border: 1.5px solid currentColor;
+      background-color: inherit;
+    }
+    .rub-el-hizb::after {
+      transform: rotate(45deg);
+    }
+    .rub-el-hizb span {
+      position: relative;
+      z-index: 10;
+      font-weight: 700;
+    }
+
+    /* Arched top accent border for featured callout cards */
+    .islamic-arch-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .islamic-arch-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 6px;
+      border-radius: 0 0 999px 999px;
+      background: linear-gradient(90deg, #D9ECE3, #A88438, #E6E4F5);
+    }
+
+    /* Custom scrollbar for horizontal tables on mobile */
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F5F1E8;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CFC7B6;
+      border-radius: 999px;
+    }
+
+    /* SVG Diagram transitions */
+    .svg-node {
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .svg-arrow {
+      transition: all 0.35s ease;
+    }
+    .pulse-ring {
+      animation: pulseRing 2s infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.45; }
+    }
+
+    /* Hide scrollbar on sticky nav pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage-pastel selection:text-sage-dark">
+
+  <!-- Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-sand/50 z-50">
+    <div id="readingProgress" class="h-full bg-gradient-to-r from-sage via-gold to-lavender transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-1 z-40 mx-auto max-w-7xl px-3 sm:px-6 pt-2">
+    <nav class="bg-white/90 backdrop-blur-md border border-sand rounded-2xl shadow-sm px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand / Arabic Emblem -->
+      <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-sage-pastel/80 border border-sage/30 flex items-center justify-center text-sage-dark font-arabic text-lg font-bold shadow-inner group-hover:scale-105 transition">
+          صك
+        </div>
+        <div class="hidden sm:block">
+          <div class="text-xs font-bold tracking-wider uppercase text-sage">ICM E-Portfolio</div>
+          <div class="text-[11px] text-ink-muted">Khazanah SRI Ihsan Sukuk</div>
+        </div>
+      </a>
+
+      <!-- Horizontal Section Pills -->
+      <div id="navLinks" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs font-medium">
+        <a href="#home" data-nav="home" class="nav-pill px-3 py-1.5 rounded-xl bg-sage-pastel text-sage-dark font-semibold whitespace-nowrap transition">Home</a>
+        <a href="#sec-intro" data-nav="sec-intro" class="nav-pill px-3 py-1.5 rounded-xl text-ink-muted hover:bg-sage-light hover:text-sage-dark whitespace-nowrap transition">i Intro</a>
+        <a href="#sec-review" data-nav="sec-review" class="nav-pill px-3 py-1.5 rounded-xl text-ink-muted hover:bg-lavender-light hover:text-lavender-dark whitespace-nowrap transition">ii Review</a>
+        <a href="#task-a" data-nav="task-a" class="nav-pill px-3 py-1.5 rounded-xl text-ink-muted hover:bg-gold-light hover:text-gold-dark whitespace-nowrap transition">A Structure</a>
+        <a href="#task-b" data-nav="task-b" class="nav-pill px-3 py-1.5 rounded-xl text-ink-muted hover:bg-sage-light hover:text-sage-dark whitespace-nowrap transition">B Data</a>
+        <a href="#task-c" data-nav="task-c" class="nav-pill px-3 py-1.5 rounded-xl text-ink-muted hover:bg-blush-light hover:text-blush-dark whitespace-nowrap transition">C Map</a>
+        <a href="#sec-icm" data-nav="sec-icm" class="nav-pill px-3 py-1.5 rounded-xl text-ink-muted hover:bg-lavender-light hover:text-lavender-dark whitespace-nowrap transition">iv ICM Link</a>
+        <a href="#sec-reflection" data-nav="sec-reflection" class="nav-pill px-3 py-1.5 rounded-xl text-ink-muted hover:bg-gold-light hover:text-gold-dark whitespace-nowrap transition">v Reflection</a>
+        <a href="#sec-references" data-nav="sec-references" class="nav-pill px-3 py-1.5 rounded-xl text-ink-muted hover:bg-sage-light hover:text-sage-dark whitespace-nowrap transition">References</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-16">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="pt-6 sm:pt-10 scroll-mt-24">
+      <div class="relative bg-white islamic-watermark border border-sand rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm overflow-hidden">
+        <!-- Decorative Islamic 8-Pointed Star Corner SVG -->
+        <svg class="hidden lg:block absolute -top-12 -right-12 w-72 h-72 text-sage/10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+          <polygon points="100,10 124,76 190,100 124,124 100,190 76,124 10,100 76,76" stroke="currentColor" stroke-width="2" />
+          <rect x="42" y="42" width="116" height="116" stroke="currentColor" stroke-width="1.5" />
+          <rect x="42" y="42" width="116" height="116" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="100" cy="100" r="36" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" />
+        </svg>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Left Main Narrative -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-light border border-sage/20 text-sage-dark text-xs font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              ISLAMIC CAPITAL MARKET · E-PORTFOLIO REVIEW · SUBMISSION: 21 DEC 2026
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 text-gold-dark">
+              <span class="font-arabic text-2xl sm:text-3xl font-bold bg-gold-light border border-gold/25 px-3.5 py-1 rounded-xl">صكوك الإحسان</span>
+              <span class="text-xs font-medium text-ink-muted uppercase tracking-wider">Sukuk Ihsan · Wakalah bil Istithmar (<span class="font-arabic text-base text-sage-dark">وكالة بالاستثمار</span>)</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight">
+              Sustainable &amp; Responsible Investment (SRI) Sukuk for Social Impact Financing:
+              <span class="text-sage">Khazanah SRI Ihsan Sukuk</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+              A critical case study review of <strong class="text-ink">Mohamad, Saad &amp; Mohamed (2023)</strong>, examining <em>Wakalah bil Istithmar</em> mechanics, Malaysia's global Sukuk leadership, institutional governance, and latest Securities Commission Malaysia (SC) &amp; Bank Negara Malaysia (BNM) market developments.
+            </p>
+
+            <!-- Source Pills -->
+            <div class="pt-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-soft mb-2">Core Empirical &amp; Regulatory Anchors</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-sage-pastel/70 text-sage-dark border border-sage/20">Mohamad et al. (2023)</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-gold-pastel/80 text-gold-dark border border-gold/20">SC SRI Framework (2014/2019)</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-lavender-pastel/80 text-lavender-dark border border-lavender/20">SC Statistics (2025)</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blush-pastel/80 text-blush-dark border border-blush/20">Zahid / BNM (2024)</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-ivory text-ink-muted border border-sand">Marwan et al. (2022)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Hero Stat Card -->
+          <div class="lg:col-span-5">
+            <div class="islamic-arch-card bg-gradient-to-br from-ivory via-white to-sage-light/60 border border-sand rounded-3xl p-6 shadow-sm space-y-5">
+              <div class="flex items-center justify-between border-b border-sand pb-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Market Benchmark Snapshot</span>
+                  <h2 class="font-serif text-xl font-bold text-ink">Malaysia's Global Sukuk Standing</h2>
+                </div>
+                <span class="font-arabic text-2xl text-sage font-bold">مؤشرات</span>
+              </div>
+
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-sage-light/80 border border-sage/20 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-semibold text-sage-dark">Malaysia Global Sukuk Share (2021)</div>
+                    <div class="text-xs text-ink-muted mt-0.5">USD 51.02bn of Top 5 Markets (US$127.3bn)</div>
+                  </div>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-sage">40.1%</div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-lavender-light/80 border border-lavender/20 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-semibold text-lavender-dark">Corporate Sukuk Outstanding (2025)</div>
+                    <div class="text-xs text-ink-muted mt-0.5">SC Islamic Capital Market Statistics</div>
+                  </div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-lavender-dark">RM807.72bn</div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gold-light/80 border border-gold/25 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-semibold text-gold-dark">Outstanding SRI Sukuk (End-2025)</div>
+                    <div class="text-xs text-ink-muted mt-0.5">~58% CAGR (up from RM5.3bn in 2020)</div>
+                  </div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-gold-dark">RM52.3bn</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-ink-muted pt-1">
+                <span>Authors: Yaya OG · Zetty · Athirah · Anis · Yasmin</span>
+                <a href="#task-a" class="font-semibold text-sage hover:underline">Explore Structure →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Islamic Geometric Divider -->
+      <div class="flex items-center justify-center gap-3 my-8 text-gold/60">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-sand to-gold/40"></div>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-sand to-gold/40"></div>
+      </div>
+
+      <!-- Quick-Jump Bento Grid ("Explore the Portfolio") -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Portfolio Architecture</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Explore the Portfolio</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-muted">Select any section module below to jump directly to detailed analysis &amp; interactive tools.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Card i -->
+          <a href="#sec-intro" class="group bg-white hover:bg-sage-light/40 border border-sand hover:border-sage/40 rounded-2xl p-5 transition shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div class="rub-el-hizb bg-sage-pastel text-sage-dark text-sm"><span>i</span></div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage-light text-sage-dark">Section I</span>
+            </div>
+            <div class="mt-4">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-sage-dark transition">Introduction &amp; Stakeholder Impact</h3>
+              <p class="text-xs text-ink-muted mt-1 leading-relaxed">Article identification (Mohamad et al., 2023), UN SDG alignment, research gap, and impact on issuers, investors &amp; regulators.</p>
+            </div>
+          </a>
+
+          <!-- Card ii -->
+          <a href="#sec-review" class="group bg-white hover:bg-lavender-light/40 border border-sand hover:border-lavender/40 rounded-2xl p-5 transition shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div class="rub-el-hizb bg-lavender-pastel text-lavender-dark text-sm"><span>ii</span></div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-lavender-light text-lavender-dark">Section II</span>
+            </div>
+            <div class="mt-4">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-lavender-dark transition">Critical Review &amp; Literature Synthesis</h3>
+              <p class="text-xs text-ink-muted mt-1 leading-relaxed">SRI Sukuk vs. SIBs, 4 methodological limitations, SC 2022/2023 frameworks, and comparison with Marwan et al. (2022) &amp; BNM.</p>
+            </div>
+          </a>
+
+          <!-- Card A -->
+          <a href="#task-a" class="group bg-white hover:bg-gold-light/40 border border-sand hover:border-gold/40 rounded-2xl p-5 transition shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div class="rub-el-hizb bg-gold-pastel text-gold-dark text-sm"><span>A</span></div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-light text-gold-dark">Section III · Task A</span>
+            </div>
+            <div class="mt-4">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-gold-dark transition">Khazanah SRI Ihsan Sukuk Structure</h3>
+              <p class="text-xs text-ink-muted mt-1 leading-relaxed">Interactive 7-step <em>Wakalah bil Istithmar</em> cash-flow diagram and live Pay-for-Success KPI Yield &amp; Waqf Return Simulator.</p>
+            </div>
+          </a>
+
+          <!-- Card B -->
+          <a href="#task-b" class="group bg-white hover:bg-sage-light/40 border border-sand hover:border-sage/40 rounded-2xl p-5 transition shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div class="rub-el-hizb bg-sage-pastel text-sage-dark text-sm"><span>B</span></div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage-light text-sage-dark">Section III · Task B</span>
+            </div>
+            <div class="mt-4">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-sage-dark transition">Data Interpretation &amp; Benchmarks</h3>
+              <p class="text-xs text-ink-muted mt-1 leading-relaxed">Regional Sukuk issuance charts (2013–2021), Top 5 Global Markets share, and 2021 vs. 2025 SC statistics comparison.</p>
+            </div>
+          </a>
+
+          <!-- Card C -->
+          <a href="#task-c" class="group bg-white hover:bg-blush-light/40 border border-sand hover:border-blush/40 rounded-2xl p-5 transition shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div class="rub-el-hizb bg-blush-pastel text-blush-dark text-sm"><span>C</span></div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blush-light text-blush-dark">Section III · Task C</span>
+            </div>
+            <div class="mt-4">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-blush-dark transition">Institutional Ecosystem Mapping</h3>
+              <p class="text-xs text-ink-muted mt-1 leading-relaxed">4-tier governance map across Regulators (SC), Shariah Bodies (SAC), Standard Setters (AAOIFI/IFSB), and Market Intermediaries.</p>
+            </div>
+          </a>
+
+          <!-- Card iv -->
+          <a href="#sec-icm" class="group bg-white hover:bg-lavender-light/40 border border-sand hover:border-lavender/40 rounded-2xl p-5 transition shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div class="rub-el-hizb bg-lavender-pastel text-lavender-dark text-sm"><span>iv</span></div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-lavender-light text-lavender-dark">Section IV</span>
+            </div>
+            <div class="mt-4">
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-lavender-dark transition">ICM Challenges &amp; Future Directions</h3>
+              <p class="text-xs text-ink-muted mt-1 leading-relaxed">Sukuk PRISMA (2026), greenwashing &amp; form-vs-substance risks, narrow secondary liquidity, and 3 policy recommendations.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Animated Key Metrics Strip -->
+      <div class="mt-10 bg-white border border-sand rounded-3xl p-6 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-sand">
+          <div class="pt-2 sm:pt-0 sm:px-4 first:pl-0">
+            <div class="text-xs font-semibold uppercase tracking-wider text-sage">Global Share (2021)</div>
+            <div class="text-3xl font-extrabold text-ink mt-1"><span class="counter" data-target="40.1" data-decimals="1">0</span>%</div>
+            <p class="text-xs text-ink-muted mt-1">Malaysia Global Sukuk Share (USD 51.02bn issued)</p>
+          </div>
+          <div class="pt-4 sm:pt-0 sm:px-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-lavender-dark">2025 SC Data</div>
+            <div class="text-3xl font-extrabold text-ink mt-1">RM<span class="counter" data-target="807.72" data-decimals="2">0</span>bn</div>
+            <p class="text-xs text-ink-muted mt-1">Outstanding Corporate Sukuk in Malaysia (2025)</p>
+          </div>
+          <div class="pt-4 sm:pt-0 sm:px-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-gold-dark">SRI Growth</div>
+            <div class="text-3xl font-extrabold text-ink mt-1">RM<span class="counter" data-target="52.3" data-decimals="1">0</span>bn</div>
+            <p class="text-xs text-ink-muted mt-1">Outstanding SRI Sukuk by end-2025 (up from RM8.3bn in 2021)</p>
+          </div>
+          <div class="pt-4 sm:pt-0 sm:px-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-blush-dark">Market Breadth</div>
+            <div class="text-3xl font-extrabold text-ink mt-1"><span class="counter" data-target="48" data-decimals="0">0</span> Issuers</div>
+            <p class="text-xs text-ink-muted mt-1">Cumulative SRI Sukuk issuers since 2015 (20 new in 2024)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Takeaways (3 Pastel Cards) -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-sage-light/70 border border-sage/25 rounded-2xl p-5 space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sage-pastel text-sage-dark text-[11px] font-bold tracking-wider uppercase">
+            DATA · MARKET TRAJECTORY
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink">Rapid Market Expansion</h3>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Corporate SRI sukuk grew nearly <strong>10x</strong> from RM5.3bn (2020) to RM52.3bn (end-2025), though concentrated (<strong>&gt;80%</strong>) in green/environmental projects rather than social impact.
+          </p>
+        </div>
+
+        <div class="bg-lavender-light/70 border border-lavender/25 rounded-2xl p-5 space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-lavender-pastel text-lavender-dark text-[11px] font-bold tracking-wider uppercase">
+            GOVERNANCE · STAKEHOLDER TRUST
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink">Governance Over Guarantees</h3>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Marwan et al. (2022) show stakeholders rank <strong>good governance, ethics, and transparency</strong> above financial guarantors (<em>kafalah</em>) as critical success factors.
+          </p>
+        </div>
+
+        <div class="bg-gold-light/70 border border-gold/25 rounded-2xl p-5 space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-gold-pastel text-gold-dark text-[11px] font-bold tracking-wider uppercase">
+            INNOVATION · PAY-FOR-SUCCESS
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink">Pay-for-Success Shariah Mechanics</h3>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Khazanah SRI Ihsan Sukuk blends <em>Wakalah bil Istithmar</em> with KPI-linked step-down returns (<strong>6.22% discount</strong> on KPI fulfilment) to fund Yayasan AMIR Trust Schools.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION I: INTRODUCTION ==================== -->
+    <section id="sec-intro" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="rub-el-hizb bg-sage-pastel text-sage-dark text-base"><span>i</span></div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Section I · Foundation &amp; Context</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Introduction &amp; Article Identification</h2>
+          </div>
+        </div>
+        <span class="text-xs font-medium px-3 py-1 rounded-full bg-white border border-sand text-ink-muted">Contributor: Yaya OG</span>
+      </div>
+
+      <!-- 1. Article Identification Table -->
+      <div class="bg-white border border-sand rounded-3xl overflow-hidden shadow-sm">
+        <div class="bg-sage-light/60 px-6 py-4 border-b border-sand flex items-center justify-between">
+          <h3 class="font-serif text-xl font-bold text-ink">1. Article Identification</h3>
+          <span class="text-xs font-semibold text-sage-dark bg-sage-pastel px-3 py-1 rounded-full">2021–2026 Eligible Source</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse text-sm">
+            <tbody class="divide-y divide-sand">
+              <tr class="hover:bg-ivory/70">
+                <th class="py-3.5 px-6 font-semibold text-ink-muted w-1/3 sm:w-1/4 bg-ivory/40">Article Title</th>
+                <td class="py-3.5 px-6 font-semibold text-ink">An Overview of Sustainable and Responsible Investment Sukuk for Social Impact Financing</td>
+              </tr>
+              <tr class="hover:bg-ivory/70">
+                <th class="py-3.5 px-6 font-semibold text-ink-muted bg-ivory/40">Authors</th>
+                <td class="py-3.5 px-6 text-ink">Nor Edi Azhar Mohamad, Noriza Mohd Saad, and Zulkifli bin Mohamed</td>
+              </tr>
+              <tr class="hover:bg-ivory/70">
+                <th class="py-3.5 px-6 font-semibold text-ink-muted bg-ivory/40">Publication Year</th>
+                <td class="py-3.5 px-6 text-ink">2023 <span class="text-xs text-sage-dark bg-sage-light px-2 py-0.5 rounded-md ml-1 font-medium">Published within 2021–2026 timeframe</span></td>
+              </tr>
+              <tr class="hover:bg-ivory/70">
+                <th class="py-3.5 px-6 font-semibold text-ink-muted bg-ivory/40">Journal / Source</th>
+                <td class="py-3.5 px-6 text-ink">European Proceedings of Finance and Economics (EpFE) — <em>Peer-reviewed academic proceedings</em></td>
+              </tr>
+              <tr class="hover:bg-ivory/70">
+                <th class="py-3.5 px-6 font-semibold text-ink-muted bg-ivory/40">DOI Reference</th>
+                <td class="py-3.5 px-6">
+                  <a href="https://doi.org/10.15405/epfe.23081.29" target="_blank" rel="noopener" class="text-sage font-medium hover:underline">https://doi.org/10.15405/epfe.23081.29 ↗</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. Review Objective & Importance to Contemporary ICM -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white border border-sand rounded-3xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">2. Review Objective</span>
+            <h3 class="font-serif text-2xl font-bold text-ink">Critical Examination of SRI Sukuk</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              The main aim of this e-portfolio review is to critically examine the <strong class="text-ink">conceptual design, regulatory compliance, and structural mechanisms</strong> of Sustainable and Responsible Investment (SRI) Sukuk in Malaysia.
+            </p>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              This review concentrates on <strong class="text-sage-dark">Khazanah SRI Ihsan Sukuk</strong> to evaluate the possibilities of structuring Islamic financial instruments for financing projects measurable in terms of social impact, following Securities Commission Malaysia regulatory guidance.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-gold-light/70 border border-gold/20 text-xs text-gold-dark">
+            <strong>Core Focus:</strong> Bridging Shariah contract fidelity (<em>Wakalah bil Istithmar</em>) with measurable socio-economic Key Performance Indicators (KPIs).
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-sand rounded-3xl p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Importance to Contemporary ICM</span>
+            <h3 class="font-serif text-2xl font-bold text-ink">Three Pillars of Strategic Significance</h3>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-sage-light/60 border border-sage/20 space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-sage-pastel text-sage-dark flex items-center justify-center font-bold text-sm">01</div>
+              <h4 class="font-bold text-sm text-ink">Global Market Leadership</h4>
+              <p class="text-xs text-ink-muted leading-relaxed">
+                Malaysia issued <strong>USD 51.02 billion</strong> of Sukuk by end-2021 (<strong>40.1%</strong> of global market share). Mastering SRI Sukuk mechanisms is crucial to sustaining this global pole position.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-lavender-light/60 border border-lavender/20 space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-lavender-pastel text-lavender-dark flex items-center justify-center font-bold text-sm">02</div>
+              <h4 class="font-bold text-sm text-ink">Alignment with Global SDGs</h4>
+              <p class="text-xs text-ink-muted leading-relaxed">
+                Extends Islamic finance to channel Shariah-compliant capital toward UN SDGs across <strong>education, healthcare, renewable energy, and waqf asset development</strong>.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-gold-light/60 border border-gold/20 space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-gold-pastel text-gold-dark flex items-center justify-center font-bold text-sm">03</div>
+              <h4 class="font-bold text-sm text-ink">Financial Innovation</h4>
+              <p class="text-xs text-ink-muted leading-relaxed">
+                Merges risk-sharing tenets and performance-based investment metrics, balancing commercial investment returns with measurable social welfare expansion.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Problem Statement & Multi-Stakeholder Impact -->
+      <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="bg-blush-light/60 border border-blush/25 rounded-2xl p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-blush-dark mb-1">3. Problem Statement</div>
+          <p class="text-sm text-ink leading-relaxed">
+            Although the Securities Commission Malaysia (SC) introduced the SRI Sukuk Framework in <strong>2014</strong> and revised it in <strong>2019</strong>, empirical and structural research on SRI Sukuk from an Islamic finance perspective remains scarce. A critical research gap exists regarding how social impact performance metrics (KPIs) can be embedded into Shariah contracts (e.g., <em>Wakalah bi al-Istithmar</em>) without eroding investor protection, capital preservation, or Shariah compliance.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-xl font-bold text-ink mb-4">Importance to Key Market Stakeholders</h3>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-ivory border border-sand space-y-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-pastel text-sage-dark">Issuers (Corporations &amp; Sovereigns)</span>
+              <p class="text-xs text-ink-muted leading-relaxed pt-1">
+                Provides practical blueprints for structuring performance-contingent returns (<strong>pay-for-success model</strong>), establishing internal project evaluation workflows, and meeting strict annual disclosure rules.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ivory border border-sand space-y-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gold-pastel text-gold-dark">Investors (Institutional &amp; Retail)</span>
+              <p class="text-xs text-ink-muted leading-relaxed pt-1">
+                Clarifies how ESG-minded investors receive transparent impact reporting, understand capital discount/loss correlation to KPIs, and utilize options like <strong>waiving principal/returns into charitable giving</strong> in exchange for tax vouchers.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ivory border border-sand space-y-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-lavender-pastel text-lavender-dark">Regulators &amp; Standard Setters</span>
+              <p class="text-xs text-ink-muted leading-relaxed pt-1">
+                Underlines the necessity for SC, BNM, and AAOIFI to enforce robust third-party verification, standardized reporting, and sound Shariah governance to prevent <strong>"greenwashing"</strong> and ensure genuine socio-economic value.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION II: MAIN POINTS & ARGUMENTS ==================== -->
+    <section id="sec-review" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="rub-el-hizb bg-lavender-pastel text-lavender-dark text-base"><span>ii</span></div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-lavender-dark">Section II · Critical Evaluation</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Main Points, Methodology &amp; Literature Comparison</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.1 Contribution & 2.3 Policy Implications -->
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="bg-white border border-sand rounded-3xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-lavender-dark">2.1 Contribution to the Field</span>
+            <span class="text-xs bg-lavender-light text-lavender-dark px-2.5 py-0.5 rounded-full font-semibold">Table 2 Synthesis</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink">SRI Sukuk vs. Social Impact Bonds (SIBs)</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Mohamad et al. (2023) synthesize the SC SRI Sukuk Framework (2014; 2019), Social Impact Bond (SIB) literature, and the Khazanah SRI Ihsan Sukuk case. While Ihsan's <strong>"pay-for-success"</strong> structure mirrors an SIB commissioning model, SRI Sukuk embeds Shariah mechanisms—<strong>wakalah, purchase undertaking, and kafalah</strong>—offering investors capital protection absent in conventional SIBs.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-lavender-light/70 border border-lavender/20 text-center">
+              <div class="text-2xl font-extrabold text-lavender-dark">7</div>
+              <div class="text-xs text-ink-muted">Scopus Documents on "SRI Sukuk"</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sage-light/70 border border-sage/20 text-center">
+              <div class="text-2xl font-extrabold text-sage-dark">6</div>
+              <div class="text-xs text-ink-muted">Web of Science Documents Identified</div>
+            </div>
+          </div>
+          <p class="text-xs text-ink-soft italic">
+            *The paper primarily advances knowledge by consolidating scattered literature rather than generating new primary empirical data.
+          </p>
+        </div>
+
+        <div class="bg-white border border-sand rounded-3xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">2.3 Policy &amp; Practical Implications</span>
+            <span class="text-xs bg-sage-light text-sage-dark px-2.5 py-0.5 rounded-full font-semibold">Regulatory Evolution</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink">Expanding Malaysia's Sustainable ICM Ecosystem</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Malaysia's regulatory architecture—mandatory disclosure, optional external review, and rating requirements—bolsters investor confidence and points toward <strong>waqf-linked sukuk</strong> for social financing. Subsequent regulatory milestones have broadened this trajectory:
+          </p>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-ink-muted">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-sage-pastel text-sage-dark flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong class="text-ink">SC SRI-Linked Sukuk Framework (June 2022):</strong> Enables issuers to raise funds tied to broader entity-level sustainability commitments.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-sage-pastel text-sage-dark flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong class="text-ink">Maqasid Al-Shariah Guidance ICM (2023):</strong> Deepens value-based intermediation across Malaysia's Islamic capital market.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-sage-pastel text-sage-dark flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong class="text-ink">BNM Priorities (Zahid, 2024):</strong> Widening the investor base, stimulating secondary trading liquidity, and diversifying financed sectors.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2.2 Methodology & 4 Critical Limitations -->
+      <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blush-dark">2.2 Methodology &amp; Findings</span>
+            <h3 class="font-serif text-2xl font-bold text-ink">Qualitative Secondary Review &amp; Four Key Limitations</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-blush-light text-blush-dark font-semibold border border-blush/20">Critical Appraisal</span>
+        </div>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          The authors conduct a qualitative review of Scopus, Web of Science, and Google Scholar sources cross-checked against SC, Capital Market Masterplan 2, and Malaysia Sustainable Finance Initiative reports (citing 40.1% global market share, RM8.3bn SRI Sukuk by end-2021, and two RM100m Ihsan tranches with a 6.22% step-down). Four methodological limitations emerge:
+        </p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-blush-light/50 border border-blush/20 space-y-1.5">
+            <div class="text-xs font-bold text-blush-dark">Limitation 01</div>
+            <h4 class="font-bold text-sm text-ink">No Primary Data</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">Relies exclusively on secondary documents with no stakeholder interviews or investor surveys.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-blush-light/50 border border-blush/20 space-y-1.5">
+            <div class="text-xs font-bold text-blush-dark">Limitation 02</div>
+            <h4 class="font-bold text-sm text-ink">2021–2022 Data Cutoff</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">Empirical evidence ends around 2021–2022, missing the rapid 2023–2026 market surge.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-blush-light/50 border border-blush/20 space-y-1.5">
+            <div class="text-xs font-bold text-blush-dark">Limitation 03</div>
+            <h4 class="font-bold text-sm text-ink">Single-Case Scope</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">Generalizing market-wide behavior from Khazanah Ihsan alone carries structural bias.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-blush-light/50 border border-blush/20 space-y-1.5">
+            <div class="text-xs font-bold text-blush-dark">Limitation 04</div>
+            <h4 class="font-bold text-sm text-ink">Internal Rate Inconsistency</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">Text lists Tranche 1 &amp; 2 profit rates as 4.3% and 4.6% (4.2% if KPIs met), whereas Figure 5 lists 4.3% only for Tranche 1.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.4 Literature Comparison -->
+      <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">2.4 Literature &amp; Empirical Triangulation</span>
+          <h3 class="font-serif text-2xl font-bold text-ink">Testing Mohamad et al. (2023) Against Later Evidence</h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-ivory border border-sand space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-lavender-dark">Marwan et al. (2022)</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-lavender-pastel text-lavender-dark font-semibold">Primary Survey</span>
+            </div>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              Surveyed developers and investors on Critical Success Factors (CSFs). Top 5 factors: <strong>good governance, ethical standards, transparent procurement, well-defined scope, and viable feasibility</strong>. Notably, a <em>guarantor (kafalah)</em> ranked among the <strong>five lowest factors</strong>—qualifying Mohamad et al.'s emphasis on capital protection.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-ivory border border-sand space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-sage-dark">SC Annual Reports (2022; 2025)</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-sage-pastel text-sage-dark font-semibold">Market Growth</span>
+            </div>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              The 2021 report records corporate SRI sukuk outstanding at <strong>RM8.11bn</strong> across 21 issuers since 2015 (aligning with the article's RM8.3bn). By 2024, 20 issuers issued SRI/sustainability-linked sukuk in one year, reaching <strong>48 cumulative issuers</strong> (SC, 2025, p. 235).
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-ivory border border-sand space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-blush-dark">BNM — Zahid (2024)</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-blush-pastel text-blush-dark font-semibold">Green vs. Social</span>
+            </div>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              Notes outstanding SRI issuances approached <strong>RM27.3bn</strong>, yet green sukuk dominated renewable energy and green real estate (<strong>&gt;80%</strong> up to 2023), while Malaysia held <strong>7.5%</strong> of global green sukuk by size. Thus, Ihsan's social impact model remains the exception rather than the market norm.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION III: TASK A — KHAZANAH SRI IHSAN SUKUK STRUCTURE ==================== -->
+    <section id="task-a" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="rub-el-hizb bg-gold-pastel text-gold-dark text-base"><span>A</span></div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">Section III · Practical Insights (Task A)</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Khazanah SRI Ihsan Sukuk Structure &amp; Cash Flows</h2>
+          </div>
+        </div>
+        <span class="text-xs font-medium px-3 py-1 rounded-full bg-white border border-sand text-ink-muted">Contributor: Zetty</span>
+      </div>
+
+      <!-- Intro & Underlying Contract -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white border border-sand rounded-3xl p-6 shadow-sm space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-ink">Parties Involved in the Transaction</h3>
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Issued under Malaysia's SRI Sukuk Framework, Khazanah Nasional Berhad's SRI Ihsan Sukuk was the world's first SRI Sukuk, designed to fund the <strong>Trust Schools Programme</strong> administered by Yayasan AMIR.
+          </p>
+          <div class="overflow-x-auto custom-scroll border border-sand rounded-2xl">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-gold-light/80 text-gold-dark border-b border-sand">
+                <tr>
+                  <th class="py-3 px-4 font-bold">Transaction Party</th>
+                  <th class="py-3 px-4 font-bold">Structural Role &amp; Responsibility</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sand">
+                <tr class="hover:bg-ivory">
+                  <td class="py-3 px-4 font-semibold text-ink">Khazanah Nasional Berhad</td>
+                  <td class="py-3 px-4 text-ink-muted">Obligator and Investment Agent (<em>Wakeel</em>)</td>
+                </tr>
+                <tr class="hover:bg-ivory">
+                  <td class="py-3 px-4 font-semibold text-ink">Ihsan Sukuk Berhad (SPV)</td>
+                  <td class="py-3 px-4 text-ink-muted">Special Purpose Vehicle &amp; Sukuk Issuer</td>
+                </tr>
+                <tr class="hover:bg-ivory">
+                  <td class="py-3 px-4 font-semibold text-ink">Sukuk Holders (Investors)</td>
+                  <td class="py-3 px-4 text-ink-muted">Provide subscription investment funds &amp; receive periodic returns</td>
+                </tr>
+                <tr class="hover:bg-ivory">
+                  <td class="py-3 px-4 font-semibold text-ink">CIMB Islamic Trustee Berhad</td>
+                  <td class="py-3 px-4 text-ink-muted">Trustee representing Sukuk holders' interests</td>
+                </tr>
+                <tr class="hover:bg-ivory">
+                  <td class="py-3 px-4 font-semibold text-ink">Yayasan AMIR Trust Schools</td>
+                  <td class="py-3 px-4 text-ink-muted">Receives funding for Malaysian public educational transformation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-gradient-to-br from-sage-light/80 via-white to-gold-light/60 border border-sand rounded-3xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-sage">Underlying Shariah Contract</span>
+              <span class="font-arabic text-2xl text-sage-dark font-bold">وكالة بالاستثمار</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink">Wakalah bil Istithmar (Investment Agency)</h3>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Under this Shariah arrangement, Sukuk holders (via the SPV) appoint Khazanah Nasional Berhad as their <strong>Wakeel (Investment Agent)</strong> to manage Sukuk proceeds in Shariah-compliant assets:
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-ink">
+              <li class="flex items-center gap-2 bg-white/80 p-2.5 rounded-xl border border-sand">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                <span>Investors appoint a <em>Wakeel</em> to manage investments</span>
+              </li>
+              <li class="flex items-center gap-2 bg-white/80 p-2.5 rounded-xl border border-sand">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                <span><em>Wakeel</em> invests in Tangible Assets &amp; Commodity Murabahah</span>
+              </li>
+              <li class="flex items-center gap-2 bg-white/80 p-2.5 rounded-xl border border-sand">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                <span>Profits generated are distributed periodically to Sukuk holders</span>
+              </li>
+              <li class="flex items-center gap-2 bg-white/80 p-2.5 rounded-xl border border-sand">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                <span>Eliminates <em>riba</em> (interest) via real underlying economic assets</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 7-Step Flow Diagram -->
+      <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sand pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Interactive Architecture Diagram</span>
+            <h3 class="font-serif text-2xl font-bold text-ink">Khazanah SRI Ihsan Sukuk — 7-Step Lifecycle</h3>
+            <p class="text-xs text-ink-muted mt-0.5">Click any step pill or press Play to trace cash flows, Wakalah agency, and maturity redemption.</p>
+          </div>
+          <!-- Stepper Controls -->
+          <div class="flex items-center gap-2">
+            <button id="stepPrevBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ivory hover:bg-sand/50 border border-sand text-xs font-semibold text-ink transition">← Prev</button>
+            <button id="stepPlayBtn" type="button" class="px-4 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+              <span id="playIcon">▶</span> <span id="playLabel">Auto Play</span>
+            </button>
+            <button id="stepNextBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ivory hover:bg-sand/50 border border-sand text-xs font-semibold text-ink transition">Next →</button>
+          </div>
+        </div>
+
+        <!-- Step Selector Pills -->
+        <div id="stepPills" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- SVG Flow Diagram -->
+          <div class="lg:col-span-8 bg-ivory/70 border border-sand rounded-2xl p-3 sm:p-4 overflow-x-auto">
+            <svg id="ihsanSvg" viewBox="0 0 760 490" class="w-full min-w-[580px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F5E" />
+                </marker>
+                <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#A88438" />
+                </marker>
+                <marker id="arrowLavender" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#5B578A" />
+                </marker>
+              </defs>
+
+              <!-- Top Banner inside SVG -->
+              <rect x="190" y="10" width="380" height="28" rx="14" fill="#F5EBD6" stroke="#A88438" stroke-width="1" />
+              <text x="380" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#7A5E24">Underlying Contract: Wakalah bil Istithmar (Investment Agency)</text>
+
+              <!-- NODE 1: INVESTORS / SUKUK HOLDERS -->
+              <g id="node-investors" class="svg-node">
+                <rect x="265" y="54" width="230" height="54" rx="14" fill="#2E6F5E" stroke="#1F4E42" stroke-width="1.5" />
+                <text x="380" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">INVESTORS / SUKUK HOLDERS</text>
+                <text x="380" y="95" text-anchor="middle" font-size="10" fill="#D9ECE3">Institutional &amp; Retail Subscribers</text>
+              </g>
+
+              <!-- NODE: TRUSTEE -->
+              <g id="node-trustee" class="svg-node">
+                <rect x="24" y="150" width="155" height="56" rx="14" fill="#E6E4F5" stroke="#5B578A" stroke-width="1.5" />
+                <text x="101" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3F3C63">TRUSTEE</text>
+                <text x="101" y="191" text-anchor="middle" font-size="9.5" fill="#5B578A">CIMB Islamic Trustee</text>
+              </g>
+
+              <!-- NODE 2: IHSAN SUKUK BERHAD (SPV) -->
+              <g id="node-spv" class="svg-node">
+                <rect x="265" y="150" width="230" height="56" rx="14" fill="#D9ECE3" stroke="#2E6F5E" stroke-width="1.8" />
+                <text x="380" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#1F4E42">IHSAN SUKUK BERHAD</text>
+                <text x="380" y="191" text-anchor="middle" font-size="10" fill="#2E6F5E">SPV / Sukuk Issuer</text>
+              </g>
+
+              <!-- NODE 3: KHAZANAH NASIONAL BERHAD -->
+              <g id="node-khazanah" class="svg-node">
+                <rect x="265" y="254" width="230" height="56" rx="14" fill="#2E6F5E" stroke="#1F4E42" stroke-width="1.5" />
+                <text x="380" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">KHAZANAH NASIONAL BHD</text>
+                <text x="380" y="295" text-anchor="middle" font-size="10" fill="#D9ECE3">Investment Agent (Wakeel) &amp; Obligor</text>
+              </g>
+
+              <!-- NODE 4: YAYASAN AMIR -->
+              <g id="node-yayasan" class="svg-node">
+                <rect x="572" y="254" width="168" height="56" rx="14" fill="#F5EBD6" stroke="#A88438" stroke-width="1.5" />
+                <text x="656" y="278" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7A5E24">YAYASAN AMIR</text>
+                <text x="656" y="295" text-anchor="middle" font-size="9.5" fill="#A88438">Trust Schools Programme</text>
+              </g>
+
+              <!-- NODE 5: SHARIAH PORTFOLIO -->
+              <g id="node-portfolio" class="svg-node">
+                <rect x="235" y="352" width="290" height="56" rx="14" fill="#EBF5F0" stroke="#2E6F5E" stroke-width="1.5" />
+                <text x="380" y="375" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F4E42">SHARIAH-COMPLIANT PORTFOLIO</text>
+                <text x="380" y="392" text-anchor="middle" font-size="9.5" fill="#2E6F5E">Tangible Assets &amp; Commodity Murabahah</text>
+              </g>
+
+              <!-- NODE 6: MATURITY / REDEMPTION -->
+              <g id="node-maturity" class="svg-node">
+                <rect x="65" y="424" width="630" height="52" rx="14" fill="#FBF1EE" stroke="#B86B58" stroke-width="1.5" />
+                <text x="380" y="446" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8C4B3B">7. MATURITY &amp; PURCHASE UNDERTAKING REDEMPTION</text>
+                <text x="380" y="463" text-anchor="middle" font-size="9.5" fill="#B86B58">Khazanah purchases assets → SPV redeems principal (subject to 6.22% KPI discount terms)</text>
+              </g>
+
+              <!-- ARROWS -->
+              <!-- Trustee oversight -->
+              <line x1="179" y1="178" x2="260" y2="178" stroke="#5B578A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowLavender)" />
+              <text x="219" y="170" text-anchor="middle" font-size="9" fill="#5B578A" font-weight="600">Trust oversight</text>
+
+              <!-- Step 1: Subscription & Certificates -->
+              <g id="arrow-step-1" class="svg-arrow">
+                <line x1="340" y1="108" x2="340" y2="146" stroke="#2E6F5E" stroke-width="2" marker-end="url(#arrowGreen)" />
+                <text x="282" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4E42">1. Subscription funds</text>
+                <line x1="420" y1="150" x2="420" y2="112" stroke="#5B578A" stroke-width="1.8" marker-end="url(#arrowLavender)" />
+                <text x="478" y="131" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3F3C63">Sukuk certificates</text>
+              </g>
+
+              <!-- Step 2: Wakalah Appointment -->
+              <g id="arrow-step-2" class="svg-arrow">
+                <line x1="345" y1="206" x2="345" y2="250" stroke="#2E6F5E" stroke-width="2" marker-end="url(#arrowGreen)" />
+                <text x="290" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4E42">2. Investment proceeds</text>
+                <line x1="415" y1="254" x2="415" y2="210" stroke="#5B578A" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowLavender)" />
+                <text x="476" y="232" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3F3C63">Wakalah agency</text>
+              </g>
+
+              <!-- Step 3: Investment into Portfolio -->
+              <g id="arrow-step-3" class="svg-arrow">
+                <line x1="380" y1="310" x2="380" y2="348" stroke="#2E6F5E" stroke-width="2" marker-end="url(#arrowGreen)" />
+                <text x="458" y="333" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4E42">3. Asset acquisition</text>
+              </g>
+
+              <!-- Step 4: Social Project Funding -->
+              <g id="arrow-step-4" class="svg-arrow">
+                <line x1="495" y1="282" x2="567" y2="282" stroke="#A88438" stroke-width="2.2" marker-end="url(#arrowGold)" />
+                <text x="531" y="272" text-anchor="middle" font-size="9" font-weight="700" fill="#7A5E24">4. Social funding</text>
+              </g>
+
+              <!-- Step 5: Generation of Returns -->
+              <g id="arrow-step-5" class="svg-arrow">
+                <path d="M 235 380 L 195 380 L 195 195 L 260 195" fill="none" stroke="#2E6F5E" stroke-width="2" marker-end="url(#arrowGreen)" />
+                <text x="142" y="295" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4E42">5. Investment</text>
+                <text x="142" y="307" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F4E42">cash flows</text>
+              </g>
+
+              <!-- Step 6: Periodic Distributions -->
+              <g id="arrow-step-6" class="svg-arrow">
+                <path d="M 495 168 L 560 168 L 560 81 L 500 81" fill="none" stroke="#A88438" stroke-width="2.2" marker-end="url(#arrowGold)" />
+                <text x="632" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7A5E24">6. Periodic profit</text>
+                <text x="632" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7A5E24">distributions</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Active Step Detail Card -->
+          <div class="lg:col-span-4 bg-sage-light/50 border border-sage/25 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="stepBadge" class="px-3 py-1 rounded-full bg-sage text-white text-xs font-bold">Step 1 of 7</span>
+              <span id="stepTag" class="text-xs font-semibold text-sage-dark">Origination</span>
+            </div>
+            <h4 id="stepTitle" class="font-serif text-2xl font-bold text-ink">Step 1: Sukuk Subscription</h4>
+            <p id="stepDesc" class="text-sm text-ink-muted leading-relaxed">
+              Investors purchase Sukuk certificates by contributing capital to Ihsan Sukuk Berhad (SPV). The funds collected become the Sukuk proceeds.
+            </p>
+            <div class="p-3.5 rounded-xl bg-white border border-sand text-xs text-ink-muted space-y-1">
+              <div class="font-bold text-ink">Shariah &amp; Governance Note:</div>
+              <div id="stepNote">Certificates represent undivided proportionate ownership in the underlying Wakalah investment venture rather than a conventional debt loan.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Try It: Pay-for-Success & KPI Return Simulator -->
+      <div class="bg-gradient-to-br from-white via-gold-light/40 to-sage-light/40 border border-sand rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sand pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">Interactive Financial Lab</span>
+            <h3 class="font-serif text-2xl font-bold text-ink">Try It: Ihsan Sukuk Pay-for-Success &amp; KPI Return Simulator</h3>
+            <p class="text-xs text-ink-muted mt-0.5">Simulate how Yayasan AMIR Trust Schools KPI achievement and Waqf charitable waivers affect investor returns &amp; redemption.</p>
+          </div>
+          <span class="font-arabic text-xl text-gold-dark font-bold">محاكاة العوائد</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-6 space-y-5 bg-white/90 border border-sand rounded-2xl p-5">
+            <!-- Investment Amount -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-ink-muted">Subscription Amount (MYR)</span>
+                <span id="simAmountLabel" class="text-sage-dark font-bold text-sm">RM 10,000,000</span>
+              </div>
+              <input id="simAmount" type="range" min="100000" max="100000000" step="100000" value="10000000" class="w-full accent-sage cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-ink-soft mt-1">
+                <span>RM100k (Retail/Crowdfund)</span>
+                <span>RM100M (Full Tranche)</span>
+              </div>
+            </div>
+
+            <!-- Tranche Selection -->
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-2">Select Issuance Tranche (Mohamad et al., 2023)</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="tranche1Btn" class="tranche-btn p-3 rounded-xl border-2 border-sage bg-sage-light/70 text-left transition">
+                  <div class="text-xs font-bold text-sage-dark">Tranche 1 (2015)</div>
+                  <div class="text-sm font-extrabold text-ink mt-0.5">4.30% p.a.</div>
+                  <div class="text-[11px] text-ink-muted">RM100m · Redeemed 2022</div>
+                </button>
+                <button type="button" id="tranche2Btn" class="tranche-btn p-3 rounded-xl border border-sand bg-ivory text-left transition">
+                  <div class="text-xs font-bold text-lavender-dark">Tranche 2 (2017)</div>
+                  <div class="text-sm font-extrabold text-ink mt-0.5">4.60% p.a.</div>
+                  <div class="text-[11px] text-ink-muted">RM100m · Retail/Bursa Access</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- KPI Performance Toggle -->
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-ivory border border-sand">
+              <div>
+                <div class="text-xs font-bold text-ink">Yayasan AMIR Social Impact KPIs Met?</div>
+                <div class="text-[11px] text-ink-muted">Applies 6.22% nominal redemption step-down / 4.20% adjusted yield</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="simKpiMet" type="checkbox" checked class="sr-only peer" />
+                <div class="w-11 h-6 bg-sand rounded-full peer peer-checked:bg-sage after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+              </label>
+            </div>
+
+            <!-- Waqf / Charitable Waiver Option -->
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-gold-light/60 border border-gold/25">
+              <div>
+                <div class="text-xs font-bold text-gold-dark">Waive Principal/Returns into Charitable Giving?</div>
+                <div class="text-[11px] text-ink-muted">Converts investor redemption into Waqf/CSR donation for tax voucher</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="simWaqf" type="checkbox" class="sr-only peer" />
+                <div class="w-11 h-6 bg-sand rounded-full peer peer-checked:bg-gold after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Output Metrics -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="bg-white border border-sand rounded-2xl p-4">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">Effective Annual Profit Rate</div>
+                <div id="simRateOut" class="text-2xl sm:text-3xl font-extrabold text-sage mt-1">4.20%</div>
+                <div id="simRateSub" class="text-xs text-ink-muted mt-1">KPI-adjusted pay-for-success rate</div>
+              </div>
+              <div class="bg-white border border-sand rounded-2xl p-4">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">Annual Periodic Distribution</div>
+                <div id="simAnnualProfit" class="text-xl sm:text-2xl font-extrabold text-ink mt-1">RM 420,000</div>
+                <div class="text-xs text-ink-muted mt-1">Paid via Ihsan Sukuk SPV</div>
+              </div>
+              <div class="bg-white border border-sand rounded-2xl p-4">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">Maturity Principal Redemption</div>
+                <div id="simRedemption" class="text-xl sm:text-2xl font-extrabold text-lavender-dark mt-1">RM 9,378,000</div>
+                <div id="simRedemptionSub" class="text-xs text-ink-muted mt-1">Reflects 6.22% KPI fulfilment discount</div>
+              </div>
+              <div class="bg-white border border-sand rounded-2xl p-4">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">Social Impact / Tax Voucher</div>
+                <div id="simSocialImpact" class="text-xl sm:text-2xl font-extrabold text-gold-dark mt-1">RM 622,000</div>
+                <div id="simSocialSub" class="text-xs text-ink-muted mt-1">Social impact discount retained for Trust Schools</div>
+              </div>
+            </div>
+
+            <div id="simSummaryBox" class="p-4 rounded-2xl bg-sage-light/80 border border-sage/25 text-xs sm:text-sm text-ink leading-relaxed">
+              <strong>Pay-for-Success Outcome:</strong> Because Yayasan AMIR Trust Schools met agreed KPIs (school leadership, teacher &amp; student outcomes), Khazanah redeems the Sukuk at a <strong>6.22% discount</strong> (93.78% nominal value), sharing social impact success with investors while maintaining RAM's <strong>AAA(s)</strong> credit rating.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION III: TASK B — DATA INTERPRETATION ==================== -->
+    <section id="task-b" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="rub-el-hizb bg-sage-pastel text-sage-dark text-base"><span>B</span></div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Section III · Empirical Analysis (Task B)</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Data Interpretation &amp; 2021 vs. 2025 Market Comparison</h2>
+          </div>
+        </div>
+        <span class="text-xs font-medium px-3 py-1 rounded-full bg-white border border-sand text-ink-muted">Source: Ming (2022) &amp; SC Statistics (2025)</span>
+      </div>
+
+      <!-- Figure 3.1 Replicated Interactive Charts -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Bar Chart: Sukuk Issuance by Key Regional Markets -->
+        <div class="lg:col-span-7 bg-white border border-sand rounded-3xl p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sage">Figure 3.1a · Regional Issuance</span>
+              <h3 class="font-serif text-xl font-bold text-ink">Sukuk Issuance by Key Regional Markets (US$ billion)</h3>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-lavender inline-block"></span>2013</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-sage inline-block"></span>2020</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gold inline-block"></span>YTD 2021</span>
+            </div>
+          </div>
+
+          <div id="regionalBarChart" class="pt-2">
+            <!-- Rendered cleanly via SVG -->
+          </div>
+          <p class="text-[11px] text-ink-soft">
+            Sources: Eikon Thomson Reuters, OJK, BPAM, RAM Ratings; Ming (2022), as cited in Mohamad et al. (2023).
+          </p>
+        </div>
+
+        <!-- Donut Chart: Top 5 Sukuk Markets (end-Sep 2021) -->
+        <div class="lg:col-span-5 bg-white border border-sand rounded-3xl p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">Figure 3.1b · Global Market Share</span>
+            <h3 class="font-serif text-xl font-bold text-ink">Top 5 Sukuk Markets (as at end-Sep 2021)</h3>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-5">
+            <div class="relative w-48 h-48 shrink-0">
+              <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90">
+                <!-- Circumference = 2 * pi * 56 = 351.86 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#F5F1E8" stroke-width="22" />
+                <!-- Malaysia 40.1% -> 141.1 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#2E6F5E" stroke-width="22" stroke-dasharray="141.1 351.86" stroke-dashoffset="0" />
+                <!-- Saudi Arabia 22.4% -> 78.8 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#5B578A" stroke-width="22" stroke-dasharray="78.8 351.86" stroke-dashoffset="-141.1" />
+                <!-- Indonesia 17.4% -> 61.2 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#A88438" stroke-width="22" stroke-dasharray="61.2 351.86" stroke-dashoffset="-219.9" />
+                <!-- Turkey 5.4% -> 19.0 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#B86B58" stroke-width="22" stroke-dasharray="19.0 351.86" stroke-dashoffset="-281.1" />
+                <!-- Kuwait 5.2% -> 18.3 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#7BA69A" stroke-width="22" stroke-dasharray="18.3 351.86" stroke-dashoffset="-300.1" />
+                <!-- Others 9.5% -> 33.4 -->
+                <circle cx="80" cy="80" r="56" fill="none" stroke="#CFC7B6" stroke-width="22" stroke-dasharray="33.4 351.86" stroke-dashoffset="-318.4" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span class="text-xs font-semibold text-ink-muted">Total Pool</span>
+                <span class="text-base font-extrabold text-ink">US$127.3bn</span>
+              </div>
+            </div>
+
+            <div class="w-full grid grid-cols-2 gap-2 text-xs">
+              <div class="flex items-center justify-between p-2 rounded-lg bg-sage-light/70">
+                <span class="flex items-center gap-1.5 font-semibold text-ink"><span class="w-2.5 h-2.5 rounded-full bg-sage"></span>Malaysia</span>
+                <span class="font-bold text-sage-dark">40.1%</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-lavender-light/70">
+                <span class="flex items-center gap-1.5 font-semibold text-ink"><span class="w-2.5 h-2.5 rounded-full bg-lavender"></span>Saudi Arabia</span>
+                <span class="font-bold text-lavender-dark">22.4%</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-gold-light/70">
+                <span class="flex items-center gap-1.5 font-semibold text-ink"><span class="w-2.5 h-2.5 rounded-full bg-gold"></span>Indonesia</span>
+                <span class="font-bold text-gold-dark">17.4%</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-blush-light/70">
+                <span class="flex items-center gap-1.5 font-semibold text-ink"><span class="w-2.5 h-2.5 rounded-full bg-blush"></span>Turkey</span>
+                <span class="font-bold text-blush-dark">5.4%</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-ivory">
+                <span class="flex items-center gap-1.5 font-semibold text-ink"><span class="w-2.5 h-2.5 rounded-full bg-[#7BA69A]"></span>Kuwait</span>
+                <span class="font-bold text-ink">5.2%</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-ivory">
+                <span class="flex items-center gap-1.5 font-semibold text-ink"><span class="w-2.5 h-2.5 rounded-full bg-[#CFC7B6]"></span>Others</span>
+                <span class="font-bold text-ink">9.5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table 3.2: Comparison Between Article Findings (2021) and Current SC Data (2025) -->
+      <div class="bg-white border border-sand rounded-3xl overflow-hidden shadow-sm">
+        <div class="bg-sage-light/60 px-6 py-4 border-b border-sand flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Table 3.2 · Longitudinal Verification</span>
+            <h3 class="font-serif text-xl font-bold text-ink">Comparison Between Article Findings (2021) &amp; Current SC Data (2025)</h3>
+          </div>
+          <span class="text-xs font-semibold text-sage-dark bg-white px-3 py-1 rounded-full border border-sand">SC ICM Statistics (2025)</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-ivory border-b border-sand text-ink">
+              <tr>
+                <th class="py-3.5 px-6 font-bold">Market Indicator</th>
+                <th class="py-3.5 px-6 font-bold text-lavender-dark">Article Findings (2021)</th>
+                <th class="py-3.5 px-6 font-bold text-sage-dark">Current Data (2025)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand">
+              <tr class="hover:bg-ivory/60">
+                <td class="py-3.5 px-6 font-semibold text-ink">Malaysia's Global Sukuk Position</td>
+                <td class="py-3.5 px-6 text-ink-muted">Largest global sukuk issuer (USD 51.02bn)</td>
+                <td class="py-3.5 px-6 text-ink font-medium">Malaysia remains one of the world's leading sukuk markets</td>
+              </tr>
+              <tr class="hover:bg-ivory/60">
+                <td class="py-3.5 px-6 font-semibold text-ink">Global Market Share</td>
+                <td class="py-3.5 px-6 text-ink-muted">40.1% of top five global sukuk issuance</td>
+                <td class="py-3.5 px-6 text-ink font-medium">Continued leadership (~36% of entire global sukuk market by end-2024)</td>
+              </tr>
+              <tr class="hover:bg-ivory/60">
+                <td class="py-3.5 px-6 font-semibold text-ink">SRI Sukuk Market Value</td>
+                <td class="py-3.5 px-6 text-ink-muted">RM8.3 billion (Q4 2021)</td>
+                <td class="py-3.5 px-6 text-ink font-medium">RM52.3 billion outstanding by end-2025 (~58% CAGR); continuous ESG &amp; SRI expansion</td>
+              </tr>
+              <tr class="hover:bg-ivory/60">
+                <td class="py-3.5 px-6 font-semibold text-ink">Corporate Sukuk Market Activity</td>
+                <td class="py-3.5 px-6 text-ink-muted">Strong corporate issuance activity reported</td>
+                <td class="py-3.5 px-6 text-ink font-medium">Outstanding corporate sukuk reached <strong>RM807.72 billion</strong></td>
+              </tr>
+              <tr class="hover:bg-ivory/60">
+                <td class="py-3.5 px-6 font-semibold text-ink">Market Development Trend</td>
+                <td class="py-3.5 px-6 text-ink-muted">Growth supported by sukuk innovation &amp; investor demand</td>
+                <td class="py-3.5 px-6 text-ink font-medium">Sustained growth supported by sustainable finance initiatives &amp; Sukuk PRISMA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-5 bg-ivory/60 border-t border-sand text-xs sm:text-sm text-ink-muted leading-relaxed">
+          <strong class="text-ink">Analytical Commentary:</strong> Empirical statistics validate Mohamad et al.'s (2023) core conclusion. Malaysia has maintained pole position in global Sukuk issuance with RM807.72 billion in corporate Sukuk outstanding in 2025, confirming a mature Shariah governance ecosystem and deepening investor appetite for sustainable Islamic instruments.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION III: TASK C — INSTITUTIONAL MAPPING ==================== -->
+    <section id="task-c" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="rub-el-hizb bg-blush-pastel text-blush-dark text-base"><span>C</span></div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blush-dark">Section III · Governance Ecosystem (Task C)</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Institutional Mapping: Khazanah SRI Ihsan Sukuk</h2>
+          </div>
+        </div>
+        <span class="text-xs font-medium px-3 py-1 rounded-full bg-white border border-sand text-ink-muted">Contributor: Athirah</span>
+      </div>
+
+      <!-- 4 Governance Tiers -->
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- Tier 1 -->
+        <div class="bg-white border border-sand rounded-3xl p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-sage-pastel text-sage-dark text-xs font-bold">Tier 1 · Regulators</span>
+            <span class="text-xs text-ink-soft">Domestic Oversight</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink">Securities Commission Malaysia (SC)</h3>
+          <ul class="space-y-2 text-xs text-ink-muted leading-relaxed">
+            <li>• Introduced the <strong>SRI Sukuk Framework</strong> in 2014 and revised it in 2019.</li>
+            <li>• Regulates disclosure, annual reporting, and market transparency.</li>
+            <li>• Ensures proceeds are channeled strictly to eligible SRI projects.</li>
+          </ul>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="bg-white border border-sand rounded-3xl p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-lavender-pastel text-lavender-dark text-xs font-bold">Tier 2 · Shariah Bodies</span>
+            <span class="text-xs text-ink-soft">Shariah Assurance</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink">SC SAC &amp; Firm Shariah Advisers</h3>
+          <ul class="space-y-2 text-xs text-ink-muted leading-relaxed">
+            <li>• <strong>SC Shariah Advisory Council (SC SAC):</strong> Determines core Shariah principles and rulings for ICM products.</li>
+            <li>• <strong>Firm-Level Shariah Advisers:</strong> Review product documentation and certify <em>Wakalah bil Istithmar</em> compliance.</li>
+          </ul>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="bg-white border border-sand rounded-3xl p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-gold-pastel text-gold-dark text-xs font-bold">Tier 3 · Standard Setters</span>
+            <span class="text-xs text-ink-soft">Global Reference</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink">AAOIFI &amp; IFSB</h3>
+          <ul class="space-y-2 text-xs text-ink-muted leading-relaxed">
+            <li>• <strong>AAOIFI:</strong> Develops international Islamic finance standards and Sukuk definitions.</li>
+            <li>• <strong>IFSB:</strong> Provides prudential guidance for Islamic financial services and Sukuk issuance processes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tier 4: Market Infrastructure & Intermediaries -->
+      <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-blush-pastel text-blush-dark text-xs font-bold">Tier 4 · Market Infrastructure &amp; Intermediaries</span>
+            <h3 class="font-serif text-2xl font-bold text-ink mt-2">Transaction Execution &amp; Social Delivery Partners</h3>
+          </div>
+          <span class="text-xs text-ink-muted">8 Key Institutional Actors</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-ivory border border-sand space-y-1">
+            <div class="text-xs font-bold text-sage-dark">Khazanah Nasional Berhad</div>
+            <p class="text-xs text-ink-muted">Originator, obligor, and investment agent (<em>Wakeel</em>) managing proceeds.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ivory border border-sand space-y-1">
+            <div class="text-xs font-bold text-sage-dark">Ihsan Sukuk Berhad</div>
+            <p class="text-xs text-ink-muted">Special Purpose Vehicle (SPV) issuing Sukuk certificates and administering proceeds.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ivory border border-sand space-y-1">
+            <div class="text-xs font-bold text-lavender-dark">CIMB Islamic Trustee Berhad</div>
+            <p class="text-xs text-ink-muted">Acts as trustee safeguarding investors and participating in purchase undertakings.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ivory border border-sand space-y-1">
+            <div class="text-xs font-bold text-lavender-dark">RAM Rating Services Berhad</div>
+            <p class="text-xs text-ink-muted">Provides credit ratings (AAA(s)) and monitors credit quality &amp; redemption.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ivory border border-sand space-y-1">
+            <div class="text-xs font-bold text-gold-dark">Sukukholders / Investors</div>
+            <p class="text-xs text-ink-muted">Subscribe to Sukuk certificates, provide capital, and receive KPI-linked returns.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ivory border border-sand space-y-1">
+            <div class="text-xs font-bold text-gold-dark">Yayasan AMIR</div>
+            <p class="text-xs text-ink-muted">Administers the Trust Schools Programme to improve Malaysian educational quality.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ivory border border-sand space-y-1">
+            <div class="text-xs font-bold text-blush-dark">Ministry of Education Malaysia</div>
+            <p class="text-xs text-ink-muted">Collaborates with Yayasan AMIR to implement public school initiatives.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ivory border border-sand space-y-1">
+            <div class="text-xs font-bold text-blush-dark">Independent Third-Party Reviewer</div>
+            <p class="text-xs text-ink-muted">Assesses SRI project eligibility and strengthens accountability &amp; transparency.</p>
+          </div>
+        </div>
+
+        <!-- Social Impact Outcome Banner -->
+        <div class="bg-gradient-to-r from-sage-pastel/80 via-gold-pastel/70 to-lavender-pastel/80 border border-sage/30 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-white text-sage-dark flex items-center justify-center font-arabic text-2xl font-bold shadow-sm shrink-0">أثر</div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sage-dark">Ultimate Social Impact Outcome</div>
+              <div class="font-serif text-lg sm:text-xl font-bold text-ink">Improving the Quality of Education in Malaysia</div>
+              <p class="text-xs text-ink-muted">Funding the Trust Schools Programme, upgrading school facilities, teacher leadership, and student performance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION IV: ICM ISSUES, CHALLENGES & FUTURE DIRECTIONS ==================== -->
+    <section id="sec-icm" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="rub-el-hizb bg-lavender-pastel text-lavender-dark text-base"><span>iv</span></div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-lavender-dark">Section IV · Contemporary Dynamics</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">ICM Evolution, Structural Challenges &amp; Future Directions</h2>
+          </div>
+        </div>
+        <span class="text-xs font-medium px-3 py-1 rounded-full bg-white border border-sand text-ink-muted">Contributors: Anis &amp; Yasmin</span>
+      </div>
+
+      <!-- (a) The Evolving State of the ICM -->
+      <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Part (a) · Market Trajectory (2020–2026)</span>
+            <h3 class="font-serif text-2xl font-bold text-ink">The Evolving State of the Islamic Capital Market</h3>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-sage-light text-sage-dark">~58% SRI CAGR (2020–2025)</span>
+        </div>
+
+        <p class="text-sm text-ink-muted leading-relaxed">
+          While Mohamad et al. (2023) documented RM8.3 billion in SRI sukuk by end-2021, subsequent data reveal exponential growth alongside rapid product innovation and regulatory incentives:
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-sage-light/60 border border-sage/20">
+            <div class="text-xs font-bold text-sage-dark">10x Volume Surge</div>
+            <div class="text-lg font-extrabold text-ink mt-1">RM5.3bn → RM52.3bn</div>
+            <p class="text-xs text-ink-muted mt-1">Outstanding SRI sukuk (2020 to end-2025), achieving ~58% CAGR and 48 cumulative issuers.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-lavender-light/60 border border-lavender/20">
+            <div class="text-xs font-bold text-lavender-dark">Global ESG Momentum</div>
+            <div class="text-lg font-extrabold text-ink mt-1">+54% YoY (US$23.8bn)</div>
+            <p class="text-xs text-ink-muted mt-1">Record global ESG sukuk issuance in 2025 (The Asset, 2026), with Malaysia holding ~36% global sukuk share.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-gold-light/60 border border-gold/20">
+            <div class="text-xs font-bold text-gold-dark">Product Innovation</div>
+            <div class="text-lg font-extrabold text-ink mt-1">Sukuk PRISMA (2026)</div>
+            <p class="text-xs text-ink-muted mt-1">Cagamas issued Malaysia's first RM200m ASEAN Social SRI Sukuk (2025), followed by SC's Sukuk PRISMA (Nov 2026).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-blush-light/60 border border-blush/20">
+            <div class="text-xs font-bold text-blush-dark">Fiscal &amp; Grant Incentives</div>
+            <div class="text-lg font-extrabold text-ink mt-1">90% Review Grant</div>
+            <p class="text-xs text-ink-muted mt-1">SC SRI Grant Scheme covers up to 90% of external review costs (capped at RM300,000) plus tax exemptions.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- (b) Interactive Filterable Matrix of 4 Core ICM Issues & Challenges -->
+      <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blush-dark">Part (b) · Critical Diagnostic Matrix</span>
+            <h3 class="font-serif text-2xl font-bold text-ink">Four Core ICM Issues &amp; Structural Challenges</h3>
+          </div>
+          <div id="issueFilterBtns" class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-filter="all" class="issue-filter px-3 py-1.5 rounded-xl bg-ink text-white font-semibold transition">All Issues (4)</button>
+            <button type="button" data-filter="verification" class="issue-filter px-3 py-1.5 rounded-xl bg-ivory border border-sand text-ink-muted hover:text-ink font-medium transition">Verification Risk</button>
+            <button type="button" data-filter="substance" class="issue-filter px-3 py-1.5 rounded-xl bg-ivory border border-sand text-ink-muted hover:text-ink font-medium transition">Form vs. Substance</button>
+            <button type="button" data-filter="liquidity" class="issue-filter px-3 py-1.5 rounded-xl bg-ivory border border-sand text-ink-muted hover:text-ink font-medium transition">Market Depth</button>
+            <button type="button" data-filter="empirical" class="issue-filter px-3 py-1.5 rounded-xl bg-ivory border border-sand text-ink-muted hover:text-ink font-medium transition">Empirical Gap</button>
+          </div>
+        </div>
+
+        <div id="issuesGrid" class="grid md:grid-cols-2 gap-5">
+          <!-- Issue 1 -->
+          <div data-category="verification" class="issue-card p-5 rounded-2xl bg-ivory/80 border border-sand space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-blush-pastel text-blush-dark text-xs font-bold">01 · Impact Measurement &amp; Verification Risk</span>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <p class="text-ink-muted"><strong class="text-ink">Article Evidence:</strong> Ihsan returns depend on Trust Schools KPIs, yet external review is merely recommended and mandatory only for retail offers (pp. 332–335).</p>
+              <p class="text-ink-muted"><strong class="text-ink">Real-World Example:</strong> SC's SRI-linked framework requires pre- and post-issuance external review, reinforced by Sukuk PRISMA (Nov 2026).</p>
+              <p class="p-2.5 rounded-xl bg-white border border-sand text-blush-dark text-xs"><strong>ICM Impact:</strong> Weak or inconsistent verification erodes investor confidence and invites greenwashing accusations.</p>
+            </div>
+          </div>
+
+          <!-- Issue 2 -->
+          <div data-category="substance" class="issue-card p-5 rounded-2xl bg-ivory/80 border border-sand space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-lavender-pastel text-lavender-dark text-xs font-bold">02 · Debt-Like Structure ("Form vs. Substance")</span>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <p class="text-ink-muted"><strong class="text-ink">Article Evidence:</strong> Purchase undertaking alongside <em>Wakalah bi al-Istithmar</em> caps investor loss at 6.22% if KPIs fail, unlike true risk-sharing in SIBs (Marwan &amp; Haneef, 2019).</p>
+              <p class="text-ink-muted"><strong class="text-ink">Real-World Example:</strong> Ihsan Tranche 1 redeemed in June 2022 with a 6.22% KPI fulfilment discount while retaining a AAA(s) rating (RAM, 2022).</p>
+              <p class="p-2.5 rounded-xl bg-white border border-sand text-lavender-dark text-xs"><strong>ICM Impact:</strong> Attracts institutional capital via predictable returns, but draws Shariah critique for mimicking conventional bonds.</p>
+            </div>
+          </div>
+
+          <!-- Issue 3 -->
+          <div data-category="liquidity" class="issue-card p-5 rounded-2xl bg-ivory/80 border border-sand space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-gold-pastel text-gold-dark text-xs font-bold">03 · Narrow Investor Base &amp; Market Depth</span>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <p class="text-ink-muted"><strong class="text-ink">Article Evidence:</strong> Institutional funds, banks, and foundations dominate Ihsan; Tranche 2 attempted Bursa Malaysia listing and crowdfunding to widen access (p. 336).</p>
+              <p class="text-ink-muted"><strong class="text-ink">Real-World Example:</strong> Malaysia accounts for only 7.5% of global green sukuk by issuance value as at July 2024 (Zahid, 2024).</p>
+              <p class="p-2.5 rounded-xl bg-white border border-sand text-gold-dark text-xs"><strong>ICM Impact:</strong> Thin secondary trading increases entry/exit costs and restricts mainstream retail participation.</p>
+            </div>
+          </div>
+
+          <!-- Issue 4 -->
+          <div data-category="empirical" class="issue-card p-5 rounded-2xl bg-ivory/80 border border-sand space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-sage-pastel text-sage-dark text-xs font-bold">04 · Thin Empirical Evidence Base</span>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <p class="text-ink-muted"><strong class="text-ink">Article Evidence:</strong> Only 7 Scopus papers exist on "SRI Sukuk"; authors explicitly call for empirical outcome data and stakeholder interviews (p. 339).</p>
+              <p class="text-ink-muted"><strong class="text-ink">Real-World Example:</strong> Limited longitudinal post-redemption impact evaluations across Malaysian social sukuk issuances.</p>
+              <p class="p-2.5 rounded-xl bg-white border border-sand text-sage-dark text-xs"><strong>ICM Impact:</strong> Constrains evidence-based conclusions on long-term socio-economic viability and replicability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- (c) 3 Strategic Future Recommendations -->
+      <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage">Part (c) · Policy Roadmap (Yasmin)</span>
+          <h3 class="font-serif text-2xl font-bold text-ink">Three Strategic Future Directions for the ICM</h3>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-sage-light/50 border border-sage/25 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="text-xs font-extrabold text-sage-dark">Recommendation 01</span>
+              <h4 class="font-serif text-xl font-bold text-ink">Expand Sustainable &amp; ESG-Aligned Sukuk</h4>
+              <p class="text-xs text-ink-muted leading-relaxed">
+                SC and issuers like Khazanah should scale green, social, and sustainability-linked sukuk across renewable energy, affordable housing, education, and environmental conservation.
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-sand text-xs text-sage-dark">
+              <strong>Expected Outcome:</strong> Diversifies ICM instruments, attracts global ESG capital, and scales socio-environmental funding.
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gold-light/50 border border-gold/25 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="text-xs font-extrabold text-gold-dark">Recommendation 02</span>
+              <h4 class="font-serif text-xl font-bold text-ink">Strengthen Impact Measurement &amp; Transparency</h4>
+              <p class="text-xs text-ink-muted leading-relaxed">
+                Mandate clear, measurable KPIs in prospectuses and annual reports, backed by independent third-party assessors to verify pre- and post-issuance social outcomes.
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-sand text-xs text-gold-dark">
+              <strong>Expected Outcome:</strong> Eliminates greenwashing risks, enhances issuer accountability, and deepens investor trust.
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-lavender-light/50 border border-lavender/25 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="text-xs font-extrabold text-lavender-dark">Recommendation 03</span>
+              <h4 class="font-serif text-xl font-bold text-ink">Deepen Empirical Research &amp; Collaboration</h4>
+              <p class="text-xs text-ink-muted leading-relaxed">
+                Foster empirical studies, post-issuance outcome tracking, and structured dialogue between SC, Khazanah, investors, Shariah scholars, and independent assessors.
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-sand text-xs text-lavender-dark">
+              <strong>Expected Outcome:</strong> Strengthens institutional knowledge base and drives next-generation risk-sharing Sukuk structures.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION V: CONCLUSION & PERSONAL REFLECTION ==================== -->
+    <section id="sec-reflection" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="rub-el-hizb bg-gold-pastel text-gold-dark text-base"><span>v</span></div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">Section V · Synthesis &amp; Practitioner Growth</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Conclusion &amp; Personal Reflection</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="islamic-arch-card bg-white border border-sand rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold">Key Portfolio Synthesis</span>
+            <h3 class="font-serif text-2xl font-bold text-ink">From Shariah Checklist to Integrated Market Analysis</h3>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Khazanah's SRI Ihsan Sukuk proves that Islamic capital market instruments can harmonize Shariah contracts (<em>Wakalah bil Istithmar</em>) with measurable social impact. Yet comparing Mohamad et al. (2023) with 2024–2026 SC and BNM evidence demonstrates that market sustainability depends on robust governance, transparent KPI verification, and broadening investor depth beyond green sukuk concentration.
+            </p>
+            <div class="p-4 rounded-2xl bg-ivory border border-sand space-y-1">
+              <div class="text-xs font-bold text-gold-dark">Core Practitioner Skill Developed</div>
+              <div class="text-sm font-bold text-ink">Empirical Market Data Interpretation &amp; Benchmarking</div>
+              <p class="text-xs text-ink-muted">Cross-examining academic claims against live SC &amp; BNM datasets to detect structural and governance risks early.</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-gradient-to-br from-sage-light/70 via-ivory to-gold-light/60 border border-sand rounded-2xl p-6 sm:p-8 relative">
+            <div class="font-arabic text-4xl text-sage/30 absolute top-4 right-6 select-none">تأملات</div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-dark">Personal Practitioner Reflection</span>
+            <blockquote class="font-serif text-lg sm:text-xl italic text-ink leading-relaxed mt-3">
+              “Personally, completing this e-portfolio deepened my understanding of the Islamic Capital Market by shifting my perspective from treating Shariah compliance as a standalone checklist to seeing how structural mechanics, market figures, and institutional roles interact in real-world practice. Tracing the underlying cash flows, comparing academic results with live market benchmarks, and mapping out the institutions involved helped me appreciate why sound governance and clear structures are essential for investor trust. Among the practical skills I developed, interpreting and comparing empirical market data stood out most because it moved me from passive reading to hands-on analysis. As a future practitioner in Islamic finance, I plan to use this skill to break down complex instruments or data, identify potential structural or governance risks early, and communicate clear, well-supported insights to clients, teams, and decision-makers.”
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REFERENCES SECTION ==================== -->
+    <section id="sec-references" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sand pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage">Academic &amp; Regulatory Bibliography</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">References (APA 7th Edition)</h2>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <input id="refSearch" type="text" placeholder="Filter references by author, year, keyword..." class="w-full pl-3.5 pr-9 py-2 rounded-xl bg-white border border-sand text-xs text-ink placeholder:text-ink-soft focus:outline-none focus:border-sage" />
+          <span class="absolute right-3 top-2.5 text-xs text-ink-soft">⌕</span>
+        </div>
+      </div>
+
+      <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm">
+        <ol id="referencesList" class="space-y-3.5 text-xs sm:text-sm text-ink-muted list-decimal pl-5">
+          <!-- Populated cleanly via JS with all 14 APA references -->
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Serene Islamic Footer -->
+  <footer class="bg-white border-t border-sand py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+      <div class="flex items-center gap-3">
+        <span class="font-arabic text-xl text-sage font-bold">بارك الله فيكم</span>
+        <span>Islamic Capital Market (ICM) Academic E-Portfolio · Submission Date: 21 December 2026</span>
+      </div>
+      <div>
+        Case Study: Khazanah SRI Ihsan Sukuk · Based on Mohamad, Saad &amp; Mohamed (2023)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== 1. READING PROGRESS & ACTIVE NAV ====================
+    const progressBar = document.getElementById('readingProgress');
+    const navPills = document.querySelectorAll('.nav-pill');
+    const sections = document.querySelectorAll('section[id]');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      let currentId = 'home';
+      sections.forEach((sec) => {
+        if (scrollTop >= sec.offsetTop - 160) {
+          currentId = sec.id;
+        }
+      });
+
+      navPills.forEach((pill) => {
+        const isActive = pill.dataset.nav === currentId;
+        if (isActive) {
+          pill.classList.add('bg-sage-pastel', 'text-sage-dark', 'font-semibold');
+          pill.classList.remove('text-ink-muted');
+        } else {
+          pill.classList.remove('bg-sage-pastel', 'text-sage-dark', 'font-semibold');
+          pill.classList.add('text-ink-muted');
+        }
+      });
+    });
+
+    // ==================== 2. ANIMATED METRIC COUNTERS ====================
+    const counters = document.querySelectorAll('.counter');
+    let countersStarted = false;
+
+    const animateCounters = () => {
+      if (countersStarted) return;
+      countersStarted = true;
+      counters.forEach((el) => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const duration = 1400;
+        const startTime = performance.now();
+
+        const tick = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+          el.textContent = current.toFixed(decimals);
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = target.toFixed(decimals);
+          }
+        };
+        requestAnimationFrame(tick);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) animateCounters();
+        });
+      },
+      { threshold: 0.25 }
+    );
+    counters.forEach((c) => observer.observe(c));
+
+    // ==================== 3. TASK A: INTERACTIVE 7-STEP IHSAN SUKUK DIAGRAM ====================
+    const ihsanSteps = [
+      {
+        num: 1,
+        short: '1. Subscription',
+        tag: 'Origination',
+        title: 'Step 1: Sukuk Subscription',
+        desc: 'Investors purchase Sukuk certificates by contributing subscription capital to Ihsan Sukuk Berhad (SPV). The funds collected form the Sukuk proceeds.',
+        note: 'Certificates represent undivided proportionate ownership in the underlying Wakalah investment venture rather than an interest-bearing debt loan.',
+        nodes: ['node-investors', 'node-spv'],
+        arrows: ['arrow-step-1']
+      },
+      {
+        num: 2,
+        short: '2. Wakeel Agent',
+        tag: 'Wakalah Contract',
+        title: 'Step 2: Appointment of Investment Agent',
+        desc: 'Ihsan Sukuk Berhad appoints Khazanah Nasional Berhad as the Investment Agent (Wakeel) via a Wakalah bil Istithmar agreement to invest proceeds according to Shariah principles.',
+        note: 'CIMB Islamic Trustee Berhad provides continuous fiduciary oversight on behalf of Sukuk holders.',
+        nodes: ['node-spv', 'node-khazanah', 'node-trustee'],
+        arrows: ['arrow-step-2']
+      },
+      {
+        num: 3,
+        short: '3. Portfolio',
+        tag: 'Asset Backing',
+        title: 'Step 3: Investment of Proceeds',
+        desc: 'Khazanah invests Sukuk proceeds into a Shariah-compliant investment portfolio comprising Tangible Assets and Commodity Murabahah investments.',
+        note: 'These real economic assets form the Shariah-compliant underlying asset base of the Sukuk.',
+        nodes: ['node-khazanah', 'node-portfolio'],
+        arrows: ['arrow-step-3']
+      },
+      {
+        num: 4,
+        short: '4. Trust Schools',
+        tag: 'Social Impact',
+        title: 'Step 4: Funding Educational Projects',
+        desc: 'Proceeds are channeled to fund the Yayasan AMIR Trust Schools Programme, improving school management, teacher quality, and student outcomes across Malaysian public schools.',
+        note: 'Eligible SRI educational impact is tracked against pre-agreed Key Performance Indicators (KPIs).',
+        nodes: ['node-khazanah', 'node-yayasan'],
+        arrows: ['arrow-step-4']
+      },
+      {
+        num: 5,
+        short: '5. Cash Flows',
+        tag: 'Return Generation',
+        title: 'Step 5: Generation of Returns',
+        desc: 'The Shariah-compliant investment portfolio generates legitimate commercial returns from tangible assets and Commodity Murabahah trades.',
+        note: 'Investment cash flows are remitted back to Ihsan Sukuk Berhad (SPV) to service periodic distributions.',
+        nodes: ['node-portfolio', 'node-spv'],
+        arrows: ['arrow-step-5']
+      },
+      {
+        num: 6,
+        short: '6. Distributions',
+        tag: 'Investor Yield',
+        title: 'Step 6: Periodic Distribution to Investors',
+        desc: 'Periodic profit payments (4.30% nominal for Tranche 1; 4.60% nominal for Tranche 2) are distributed to Sukuk holders via the SPV according to agreed Sukuk terms.',
+        note: 'Investors also retain an ethical option to waive returns/principal into charitable giving in exchange for tax vouchers.',
+        nodes: ['node-spv', 'node-investors'],
+        arrows: ['arrow-step-6']
+      },
+      {
+        num: 7,
+        short: '7. Maturity',
+        tag: 'Pay-for-Success',
+        title: 'Step 7: Sukuk Maturity & Purchase Undertaking',
+        desc: 'Upon maturity, Khazanah Nasional Berhad buys back the investment portfolio under a Purchase Undertaking. Principal is redeemed to investors, adjusted by a 6.22% discount if Trust Schools KPIs are met.',
+        note: 'Tranche 1 (RM100m) was redeemed in June 2022 with the full 6.22% KPI fulfilment discount while retaining its AAA(s) rating.',
+        nodes: ['node-maturity', 'node-khazanah', 'node-spv', 'node-investors'],
+        arrows: []
+      }
+    ];
+
+    let activeStepIdx = 0;
+    let playInterval = null;
+
+    const stepPillsContainer = document.getElementById('stepPills');
+    const stepBadge = document.getElementById('stepBadge');
+    const stepTag = document.getElementById('stepTag');
+    const stepTitle = document.getElementById('stepTitle');
+    const stepDesc = document.getElementById('stepDesc');
+    const stepNote = document.getElementById('stepNote');
+
+    const allSvgNodes = ['node-investors', 'node-trustee', 'node-spv', 'node-khazanah', 'node-yayasan', 'node-portfolio', 'node-maturity'];
+    const allSvgArrows = ['arrow-step-1', 'arrow-step-2', 'arrow-step-3', 'arrow-step-4', 'arrow-step-5', 'arrow-step-6'];
+
+    function renderStepPills() {
+      stepPillsContainer.innerHTML = ihsanSteps
+        .map(
+          (s, idx) => `
+          <button type="button" onclick="selectIhsanStep(${idx})"
+            class="px-2.5 py-2 rounded-xl text-xs font-semibold text-left border transition truncate ${
+              idx === activeStepIdx
+                ? 'bg-sage text-white border-sage shadow-sm'
+                : 'bg-ivory hover:bg-sage-light/70 text-ink-muted border-sand'
+            }">
+            ${s.short}
+          </button>`
+        )
+        .join('');
+    }
+
+    function selectIhsanStep(idx) {
+      activeStepIdx = idx;
+      const step = ihsanSteps[idx];
+      stepBadge.textContent = `Step ${step.num} of 7`;
+      stepTag.textContent = step.tag;
+      stepTitle.textContent = step.title;
+      stepDesc.textContent = step.desc;
+      stepNote.textContent = step.note;
+
+      // Highlight SVG nodes
+      allSvgNodes.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (step.nodes.includes(id)) {
+          el.style.opacity = '1';
+          el.classList.add('pulse-ring');
+        } else {
+          el.style.opacity = '0.35';
+          el.classList.remove('pulse-ring');
+        }
+      });
+
+      // Highlight SVG arrows
+      allSvgArrows.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.style.opacity = step.arrows.includes(id) ? '1' : '0.25';
+      });
+
+      renderStepPills();
+    }
+
+    document.getElementById('stepPrevBtn').addEventListener('click', () => {
+      stopAutoPlay();
+      selectIhsanStep((activeStepIdx - 1 + ihsanSteps.length) % ihsanSteps.length);
+    });
+
+    document.getElementById('stepNextBtn').addEventListener('click', () => {
+      stopAutoPlay();
+      selectIhsanStep((activeStepIdx + 1) % ihsanSteps.length);
+    });
+
+    function stopAutoPlay() {
+      if (playInterval) {
+        clearInterval(playInterval);
+        playInterval = null;
+        document.getElementById('playIcon').textContent = '▶';
+        document.getElementById('playLabel').textContent = 'Auto Play';
+      }
+    }
+
+    document.getElementById('stepPlayBtn').addEventListener('click', () => {
+      if (playInterval) {
+        stopAutoPlay();
+      } else {
+        document.getElementById('playIcon').textContent = '⏸';
+        document.getElementById('playLabel').textContent = 'Pause';
+        playInterval = setInterval(() => {
+          selectIhsanStep((activeStepIdx + 1) % ihsanSteps.length);
+        }, 2600);
+      }
+    });
+
+    selectIhsanStep(0);
+
+    // ==================== 4. TRY IT: PAY-FOR-SUCCESS & KPI RETURN SIMULATOR ====================
+    let selectedTranche = 1;
+    const simAmount = document.getElementById('simAmount');
+    const simKpiMet = document.getElementById('simKpiMet');
+    const simWaqf = document.getElementById('simWaqf');
+    const tranche1Btn = document.getElementById('tranche1Btn');
+    const tranche2Btn = document.getElementById('tranche2Btn');
+
+    function formatRM(val) {
+      return 'RM ' + Math.round(val).toLocaleString('en-MY');
+    }
+
+    function updateSimulator() {
+      const principal = parseFloat(simAmount.value);
+      const kpiMet = simKpiMet.checked;
+      const waqfWaived = simWaqf.checked;
+
+      document.getElementById('simAmountLabel').textContent = formatRM(principal);
+
+      const nominalRate = selectedTranche === 1 ? 4.3 : 4.6;
+      const effectiveRate = kpiMet ? 4.2 : nominalRate;
+      const annualProfit = principal * (effectiveRate / 100);
+
+      // 6.22% nominal step-down discount when KPIs are met
+      const kpiDiscount = kpiMet ? principal * 0.0622 : 0;
+      const cashRedemption = waqfWaived ? 0 : principal - kpiDiscount;
+      const totalSocialValue = waqfWaived ? principal + annualProfit : kpiDiscount;
+
+      document.getElementById('simRateOut').textContent = effectiveRate.toFixed(2) + '%';
+      document.getElementById('simRateSub').textContent = kpiMet
+        ? `Adjusted from ${nominalRate.toFixed(2)}% nominal upon KPI fulfilment`
+        : `Full ${nominalRate.toFixed(2)}% nominal rate (KPIs missed)`;
+
+      document.getElementById('simAnnualProfit').textContent = waqfWaived ? 'RM 0 (Donated)' : formatRM(annualProfit);
+      document.getElementById('simRedemption').textContent = formatRM(cashRedemption);
+      document.getElementById('simRedemptionSub').textContent = waqfWaived
+        ? '100% waived into Waqf / charitable giving'
+        : kpiMet
+        ? '93.78% principal redeemed (6.22% KPI discount)'
+        : '100% nominal principal redeemed (no discount)';
+
+      document.getElementById('simSocialImpact').textContent = formatRM(totalSocialValue);
+      document.getElementById('simSocialSub').textContent = waqfWaived
+        ? 'Eligible for Malaysian tax deduction voucher'
+        : kpiMet
+        ? 'Social discount retained for Yayasan AMIR'
+        : 'No KPI discount triggered';
+
+      const summaryBox = document.getElementById('simSummaryBox');
+      if (waqfWaived) {
+        summaryBox.innerHTML = `<strong>Waqf &amp; Tax Voucher Option Activated:</strong> Investor elects to waive principal and returns (${formatRM(totalSocialValue)}) into charitable giving for Yayasan AMIR Trust Schools, receiving an official tax deduction voucher in exchange.`;
+      } else if (kpiMet) {
+        summaryBox.innerHTML = `<strong>Pay-for-Success KPIs Achieved:</strong> Because Yayasan AMIR Trust Schools met agreed educational KPIs, Khazanah redeems the Sukuk at a <strong>6.22% discount</strong> (${formatRM(cashRedemption)}), sharing social impact outcomes while maintaining RAM's <strong>AAA(s)</strong> credit rating.`;
+      } else {
+        summaryBox.innerHTML = `<strong>KPIs Not Met (Capital Protection Triggered):</strong> Under the <em>Wakalah bil Istithmar</em> Purchase Undertaking, Khazanah redeems 100% of nominal principal (${formatRM(principal)}) at the full <strong>${nominalRate.toFixed(2)}%</strong> profit rate without the 6.22% social discount.`;
+      }
+    }
+
+    tranche1Btn.addEventListener('click', () => {
+      selectedTranche = 1;
+      tranche1Btn.className = 'tranche-btn p-3 rounded-xl border-2 border-sage bg-sage-light/70 text-left transition';
+      tranche2Btn.className = 'tranche-btn p-3 rounded-xl border border-sand bg-ivory text-left transition';
+      updateSimulator();
+    });
+
+    tranche2Btn.addEventListener('click', () => {
+      selectedTranche = 2;
+      tranche2Btn.className = 'tranche-btn p-3 rounded-xl border-2 border-lavender bg-lavender-light/70 text-left transition';
+      tranche1Btn.className = 'tranche-btn p-3 rounded-xl border border-sand bg-ivory text-left transition';
+      updateSimulator();
+    });
+
+    simAmount.addEventListener('input', updateSimulator);
+    simKpiMet.addEventListener('change', updateSimulator);
+    simWaqf.addEventListener('change', updateSimulator);
+    updateSimulator();
+
+    // ==================== 5. TASK B: REGIONAL BAR CHART (FIGURE 3.1a) ====================
+    function renderRegionalChart() {
+      const container = document.getElementById('regionalBarChart');
+      const data = [
+        { region: 'GCC', y2013: 26, y2020: 56, y2021: 45 },
+        { region: 'Indonesia', y2013: 4, y2020: 27, y2021: 22 },
+        { region: 'Malaysia', y2013: 83, y2020: 60, y2021: 51 },
+        { region: 'Others', y2013: 6, y2020: 10, y2021: 10 }
+      ];
+      const maxVal = 95;
+      const chartH = 185;
+
+      let svg = `<svg viewBox="0 0 540 235" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">`;
+      // Horizontal gridlines
+      [0, 25, 50, 75].forEach((val) => {
+        const y = chartH - (val / maxVal) * (chartH - 20);
+        svg += `<line x1="38" y1="${y}" x2="520" y2="${y}" stroke="#E8E2D5" stroke-dasharray="3 3" />`;
+        svg += `<text x="30" y="${y + 4}" text-anchor="end" font-size="10" fill="#7A837E">${val}</text>`;
+      });
+      svg += `<line x1="38" y1="${chartH}" x2="520" y2="${chartH}" stroke="#CFC7B6" stroke-width="1.2" />`;
+
+      data.forEach((d, idx) => {
+        const groupX = 62 + idx * 116;
+        const bars = [
+          { val: d.y2013, color: '#5B578A', offset: 0 },
+          { val: d.y2020, color: '#2E6F5E', offset: 26 },
+          { val: d.y2021, color: '#A88438', offset: 52 }
+        ];
+        bars.forEach((b) => {
+          const barH = (b.val / maxVal) * (chartH - 20);
+          const y = chartH - barH;
+          svg += `<rect x="${groupX + b.offset}" y="${y}" width="21" height="${barH}" rx="4" fill="${b.color}" />`;
+          svg += `<text x="${groupX + b.offset + 10.5}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#232826">${b.val}</text>`;
+        });
+        svg += `<text x="${groupX + 36}" y="${chartH + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#232826">${d.region}</text>`;
+      });
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+    renderRegionalChart();
+
+    // ==================== 6. SECTION IV: ISSUES FILTER ====================
+    const filterBtns = document.querySelectorAll('.issue-filter');
+    const issueCards = document.querySelectorAll('.issue-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach((b) => {
+          b.className = 'issue-filter px-3 py-1.5 rounded-xl bg-ivory border border-sand text-ink-muted hover:text-ink font-medium transition';
+        });
+        btn.className = 'issue-filter px-3 py-1.5 rounded-xl bg-ink text-white font-semibold transition';
+
+        issueCards.forEach((card) => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ==================== 7. REFERENCES LIST & SEARCH ====================
+    const referencesData = [
+      {
+        text: 'Azman, S. M. M. S., Ismail, S., Haneef, M. A., & Ali, E. R. A. E. (2022). An empirical comparison of sustainable and responsible investment sukūk, social impact bonds and conventional bonds. <em>ISRA International Journal of Islamic Finance</em>.',
+        url: 'https://doi.org/10.1108/IJIF-04-2021-0074'
+      },
+      {
+        text: 'Bernama. (2025, March 20). <em>Islamic capital market remains substantial contributor to overall capital market</em>.',
+        url: 'https://web11.bernama.com/en/business/news.php?id=2404249'
+      },
+      {
+        text: 'Marwan, S., & Haneef, M. A. (2019). Does doing good pay off? Social impact bonds and lessons for Islamic finance to serve the real economy. <em>Islamic Economic Studies</em>, 27(1), 23–37.',
+        url: 'https://doi.org/10.1108/IES-05-2019-0001'
+      },
+      {
+        text: 'Mohamad, N. E. A., Saad, N. M., & Mohamed, Z. (2023). An overview of sustainable and responsible investment sukuk for social impact financing. <em>European Proceedings of Finance and Economics</em>.',
+        url: 'https://doi.org/10.15405/epfe.23081.29'
+      },
+      {
+        text: 'New Straits Times. (2026, March). <em>Malaysia still tops global sukuk market</em>.',
+        url: 'https://www.nst.com.my/amp/business/corporate/2026/03/1393307/malaysia-still-tops-global-sukuk-market'
+      },
+      {
+        text: 'Noordin, N. H., Haron, S. N., Hasan, A., & Hassan, R. (2018). Complying with the requirements for issuance of SRI sukuk: The case of Khazanah’s Sukuk Ihsan. <em>Journal of Islamic Accounting and Business Research</em>, 9(3), 415–433.',
+        url: 'https://doi.org/10.1108/JIABR-02-2016-0024'
+      },
+      {
+        text: 'RAM Rating Services Berhad. (2022, June 17). <em>Ihsan Sukuk redeems RM100 mil first SRI sukuk</em>.',
+        url: 'https://www.ram.com.my/pressrelease/?prviewid=6016'
+      },
+      {
+        text: 'Securities Commission Malaysia. (n.d.). <em>SRI Sukuk and Bond Grant Scheme to encourage capital market fund-raising for sustainable development</em>. Bond+Sukuk Information Exchange.',
+        url: 'https://www.bixmalaysia.com/learning-center/articles-tutorials/sri-sukuk-and-bond-grant-scheme-to-encourage-capital-market-fund-raising-for-sustainable-development'
+      },
+      {
+        text: 'Sustainable Investor. (n.d.). <em>Malaysia launches framework for SRI-linked sukuk</em>.',
+        url: 'https://sustainableinvestor.online/?p=86305'
+      },
+      {
+        text: 'The Asset. (2025, August 13). <em>Cagamas issues Malaysia’s first Asean social SRI sukuk</em>.',
+        url: 'https://w.theasset.com/article/54662/theasset.com'
+      },
+      {
+        text: 'The Asset. (2026). <em>Islamic finance awards 2026: Market defining deals bolster Islamic finance in record year</em>.',
+        url: 'https://www.theasset.com/article/56674/islamic-finance-awards-2026-market-defining-deals-bolster-islamic-finance-in-record-year'
+      },
+      {
+        text: 'The Star. (2026, November 17). <em>SC unveils Sukuk PRISMA</em>.',
+        url: 'https://www.thestar.com.my/business/business-news/2026/11/17/sc-unveils-sukuk-prisma'
+      },
+      {
+        text: 'Zahid, A. Z. M. (2024, August 29). <em>Welcoming remarks: The Malaysia’s Islamic Financial Market Committee (IFMC) and the MIFC Leadership Council (MLC) roundtable discussion</em> [Speech]. Bank for International Settlements.',
+        url: 'https://www.bis.org/speeches/20240829-welcoming-remarks-malaysias-islamic-financial-market-committee-ifmc-and-mifc-leadership-council-mlc-roundtable'
+      },
+      {
+        text: 'Zain, N. S., & Sori, Z. M. (2020). An exploratory study on Musharakah SRI Sukuk for the development of Waqf properties/assets in Malaysia. <em>Qualitative Research in Financial Markets</em>.',
+        url: 'https://doi.org/10.1108/QRFM-09-2018-0099'
+      }
+    ];
+
+    const referencesList = document.getElementById('referencesList');
+    const refSearch = document.getElementById('refSearch');
+
+    function renderReferences(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = referencesData.filter(
+        (r) => r.text.toLowerCase().includes(q) || r.url.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        referencesList.innerHTML = `<li class="list-none text-ink-soft italic">No matching references found for "${query}".</li>`;
+        return;
+      }
+
+      referencesList.innerHTML = filtered
+        .map(
+          (r) => `
+          <li class="leading-relaxed pl-1">
+            <span>${r.text}</span>
+            <a href="${r.url}" target="_blank" rel="noopener" class="inline-block ml-1.5 text-sage font-medium hover:underline break-all">${r.url} ↗</a>
+          </li>`
+        )
+        .join('');
+    }
+
+    refSearch.addEventListener('input', (e) => renderReferences(e.target.value));
+    renderReferences();
+  </script>
+</body>
+</html>
